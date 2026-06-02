@@ -1516,9 +1516,9 @@ _forgit_worktree_list_deletable() {
     _forgit_worktree_list | tail -n +2
 }
 
-# Extract worktree path from tab-delimited line (field 1 after '[XY]<TAB>' prefix)
+# Extract worktree path from tab-delimited line (field 2, after '[XY]<TAB>' prefix)
 _forgit_extract_worktree_path() {
-    cut -f1
+    cut -f2
 }
 
 # Copy worktree path to clipboard
