@@ -1470,7 +1470,7 @@ _forgit_main_worktree_root() {
 
 # Parse git worktree list --porcelain output and format it for display.
 # Output uses TAB as field separator so _forgit_extract_worktree_path can safely
-# use cut -f1 regardless of spaces or parentheses in paths.
+# use cut -f2 regardless of spaces or parentheses in paths.
 # Format: [XY]<TAB>/path/to/worktree<TAB>(branch)<TAB>relative_date
 _forgit_worktree_list() {
     local worktree head branch locked prunable line relative_date
