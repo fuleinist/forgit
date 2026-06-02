@@ -41,6 +41,8 @@ function provider_strip_ansi() {
 }
 
 # --- _forgit_extract_worktree_path ---
+# Input format: [XY]<TAB>/path/to/worktree<TAB>(branch)<TAB>relative_date
+# Output: /path/to/worktree
 
 # @data_provider provider_extract_worktree_path
 function test_forgit_extract_worktree_path() {
@@ -52,6 +54,8 @@ function test_forgit_extract_worktree_path() {
 }
 
 function provider_extract_worktree_path() {
-    bashunit::data_set '[* ] /tmp/foo (main) 3 hours ago' "/tmp/foo"
-    bashunit::data_set '[  ] /tmp/bar (feature) 1 day ago' "/tmp/bar"
+    bashunit::data_set $'[* ]\t/tmp/foo\t(main)\t3 hours ago' "/tmp/foo"
+    bashunit::data_set $'[  ]\t/tmp/bar\t(feature)\t1 day ago' "/tmp/bar"
+    bashunit::data_set $'[  ]\t/tmp/path with spaces\t(main)\t2 hours ago' "/tmp/path with spaces"
+    bashunit::data_set $'[*L]\t/tmp/path (with parens)\t(branch)\t1 hour ago' "/tmp/path (with parens)"
 }
